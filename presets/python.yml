@@ -41,6 +41,30 @@ permissions:
   - "Bash(uv:*)"
   - "Bash(uvx:*)"
 
+# Subagent定義（自動で呼び出される専門エージェント）
+agents:
+  - name: python-expert
+    description: "Python/FastAPIの実装を行う専門エージェント"
+    template: python-expert
+
+  - name: code-reviewer
+    description: "コードレビューを行う専門エージェント（読み取り専用）"
+    template: code-reviewer
+
+  - name: quality-checker
+    description: "品質チェックを実行する専門エージェント"
+    template: quality-checker
+
+# カスタムコマンド（/command で呼び出し）
+commands:
+  - name: implement-with-review
+    description: "実装→レビュー→修正のループを品質チェックパスまで繰り返す"
+    template: implement-with-review
+
+  - name: quick-fix
+    description: "簡単な修正を実装し、品質チェックを通す"
+    template: quick-fix
+
 tasks:
   - name: example
     content: |

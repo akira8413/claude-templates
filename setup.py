@@ -60,13 +60,18 @@ def load_config(source: str, github_base: str) -> dict:
     sys.exit(1)
 
 
-def fetch_skill_template(template_name: str, github_base: str) -> str | None:
-    """スキルテンプレートを取得"""
-    url = f"{github_base}/skills/{template_name}.md"
+def fetch_template(template_type: str, template_name: str, github_base: str) -> str | None:
+    """テンプレートを取得（skills, agents, commands）"""
+    url = f"{github_base}/{template_type}/{template_name}.md"
     try:
         return fetch_url(url)
     except Exception:
         return None
+
+
+def fetch_skill_template(template_name: str, github_base: str) -> str | None:
+    """スキルテンプレートを取得（後方互換）"""
+    return fetch_template("skills", template_name, github_base)
 
 
 def create_claude_md(config: dict, target: Path) -> None:
@@ -205,6 +210,91 @@ description: {skill['description']}
         print(f"  [created] .claude/skills/{skill['name']}/SKILL.md")
 
 
+def create_agents(config: dict, target: Path, github_base: str) -> None:
+    """エージェントファイルを生成"""
+    agents = config.get("agents", [])
+    if not agents:
+        return
+
+    agents_dir = target / ".claude" / "agents"
+    agents_dir.mkdir(parents=True, exist_ok=True)
+
+    for agent in agents:
+        agent_file = agents_dir / f"{agent['name']}.md"
+
+        if agent_file.exists():
+            print(f"  [skip] .claude/agents/{agent['name']}.md already exists")
+            continue
+
+        # テンプレートを取得
+        template_name = agent.get("template")
+        content = None
+
+        if template_name:
+            content = fetch_template("agents", template_name, github_base)
+            if content:
+                content = content.replace("{{name}}", agent["name"])
+                content = content.replace("{{description}}", agent["description"])
+
+        if not content:
+            # デフォルトテンプレート
+            tools_line = f"tools: {agent['tools']}\n" if agent.get("tools") else ""
+            model = agent.get("model", "sonnet")
+            content = f"""---
+name: {agent['name']}
+description: {agent['description']}
+{tools_line}model: {model}
+---
+
+{agent.get('prompt', agent['description'])}
+"""
+
+        agent_file.write_text(content, encoding="utf-8")
+        print(f"  [created] .claude/agents/{agent['name']}.md")
+
+
+def create_commands(config: dict, target: Path, github_base: str) -> None:
+    """コマンドファイルを生成"""
+    commands = config.get("commands", [])
+    if not commands:
+        return
+
+    commands_dir = target / ".claude" / "commands"
+    commands_dir.mkdir(parents=True, exist_ok=True)
+
+    for cmd in commands:
+        cmd_file = commands_dir / f"{cmd['name']}.md"
+
+        if cmd_file.exists():
+            print(f"  [skip] .claude/commands/{cmd['name']}.md already exists")
+            continue
+
+        # テンプレートを取得
+        template_name = cmd.get("template")
+        content = None
+
+        if template_name:
+            content = fetch_template("commands", template_name, github_base)
+            if content:
+                content = content.replace("{{name}}", cmd["name"])
+                content = content.replace("{{description}}", cmd["description"])
+
+        if not content:
+            # デフォルトテンプレート
+            content = f"""---
+name: {cmd['name']}
+description: {cmd['description']}
+---
+
+# {cmd['name']}
+
+{cmd.get('prompt', cmd['description'])}
+"""
+
+        cmd_file.write_text(content, encoding="utf-8")
+        print(f"  [created] .claude/commands/{cmd['name']}.md")
+
+
 def create_directories(config: dict, target: Path) -> None:
     """ディレクトリ構造を生成"""
     directories = config.get("directories", [])
@@ -281,19 +371,25 @@ def main():
 
     config = load_config(source, args.github)
 
-    print("[1/5] ディレクトリ作成")
+    print("[1/7] ディレクトリ作成")
     create_directories(config, target)
 
-    print("\n[2/5] CLAUDE.md")
+    print("\n[2/7] CLAUDE.md")
     create_claude_md(config, target)
 
-    print("\n[3/5] settings.local.json")
+    print("\n[3/7] settings.local.json")
     create_settings(config, target)
 
-    print("\n[4/5] スキル")
+    print("\n[4/7] スキル")
     create_skills(config, target, args.github)
 
-    print("\n[5/5] タスクテンプレート")
+    print("\n[5/7] エージェント")
+    create_agents(config, target, args.github)
+
+    print("\n[6/7] コマンド")
+    create_commands(config, target, args.github)
+
+    print("\n[7/7] タスクテンプレート")
     create_tasks(config, target)
 
     print(f"\n{'='*50}")

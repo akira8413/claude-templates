@@ -27,6 +27,18 @@ skills:
 
 permissions: []
 
+# Subagent定義
+agents:
+  - name: code-reviewer
+    description: "コードレビューを行う専門エージェント（読み取り専用）"
+    template: code-reviewer
+
+# カスタムコマンド
+commands:
+  - name: implement-with-review
+    description: "実装→レビュー→修正のループを品質チェックパスまで繰り返す"
+    template: implement-with-review
+
 tasks:
   - name: example
     content: |
