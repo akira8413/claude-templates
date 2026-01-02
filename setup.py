@@ -28,7 +28,7 @@ except ImportError:
 
 
 # GitHubリポジトリのベースURL（自分のリポジトリに変更）
-GITHUB_BASE = "https://raw.githubusercontent.com/YOUR_USERNAME/claude-templates/main"
+GITHUB_BASE = "https://raw.githubusercontent.com/akira8413/claude-templates/main"
 
 
 def fetch_url(url: str) -> str:
