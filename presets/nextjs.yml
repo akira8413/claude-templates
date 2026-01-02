@@ -1,0 +1,61 @@
+# Next.js プロジェクト用プリセット
+
+project:
+  name: "Next.js Project"
+  description: "Next.js + TypeScript プロジェクト"
+
+rules:
+  coding:
+    - "TypeScript必須（any禁止）"
+    - "関数コンポーネント優先（クラスコンポーネント禁止）"
+    - "PascalCase: コンポーネント、型"
+    - "camelCase: 変数、関数"
+    - "TSDoc: public関数にはコメント"
+
+  禁止事項:
+    - "any型の使用"
+    - "// @ts-ignore の使用"
+    - "未使用のimport"
+    - "console.log（開発時のみ許可）"
+    - "インラインスタイル（Tailwind/CSS Modulesを使用）"
+
+directories:
+  - src/components/
+  - src/lib/
+  - src/types/
+
+skills:
+  - name: review-code
+    description: "コードレビューを実行"
+    template: review
+
+  - name: quality-check
+    description: "品質チェック（biome, tsc, vitest）"
+    template: quality-nextjs
+
+  - name: implement
+    description: "タスクファイルに従って実装"
+    template: implement
+
+permissions:
+  - "Bash(npm:*)"
+  - "Bash(npx:*)"
+  - "Bash(pnpm:*)"
+
+tasks:
+  - name: example
+    content: |
+      # タスク: コンポーネント実装
+
+      ## 概要
+      [実装するコンポーネントの説明]
+
+      ## 要件
+      - Props定義
+      - レスポンシブ対応
+      - アクセシビリティ考慮
+
+      ## 完了条件
+      - [ ] TypeScript型エラーなし
+      - [ ] Storybookに追加
+      - [ ] /quality-check でチェック済み

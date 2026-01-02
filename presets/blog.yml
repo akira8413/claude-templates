@@ -1,0 +1,66 @@
+# ブログ・アフィリエイトサイト用プリセット
+
+project:
+  name: "Blog Project"
+  description: "ブログ・アフィリエイトサイト"
+
+rules:
+  coding:
+    - "Markdown記法に従う"
+    - "frontmatter必須（title, category, status）"
+    - "画像はプレースホルダーで記載"
+
+  記事作成:
+    - "ターゲットKWを明確にする"
+    - "結論ファースト"
+    - "CTAを記事末尾に配置"
+    - "承認率 > CVR > 単価 でランキング"
+
+  禁止事項:
+    - "日付・相対時制の記載"
+    - "承認率30%未満のサービス推奨"
+    - "根拠のないランキング"
+
+directories:
+  - scripts/articles/
+  - scripts/pages/
+  - scripts/templates/
+  - docs/
+  - tasks/
+
+skills:
+  - name: article-writer
+    description: "記事作成（比較・ガイド・tips）"
+    template: article-writer
+
+  - name: review-article
+    description: "記事の品質チェック（SEO・CTA・読みやすさ）"
+    template: review-article
+
+permissions:
+  - "Bash(python3:*)"
+  - "WebSearch"
+
+tasks:
+  - name: example-article
+    content: |
+      # タスク: 記事作成
+
+      ## 概要
+      [記事の概要]
+
+      ## 対象
+      scripts/articles/new-article.md
+
+      ## 要件
+      - 記事タイプ: comparison / guide / tips
+      - ターゲットKW: 「xxx」
+      - 文字数: 3000文字以上
+
+      ## 参照
+      - docs/affiliate-guide.md
+
+      ## 完了条件
+      - [ ] frontmatterが正しい
+      - [ ] CTAがある
+      - [ ] /review-article でチェック済み

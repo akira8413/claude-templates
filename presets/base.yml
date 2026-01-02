@@ -1,0 +1,44 @@
+# 最小構成プリセット
+
+project:
+  name: "Project Name"
+  description: "プロジェクトの説明"
+
+rules:
+  coding:
+    - "一貫した命名規則を使用"
+    - "未使用コードは削除"
+
+  禁止事項:
+    - "後方互換のための未使用コード保持"
+
+directories:
+  - docs/
+  - tasks/
+
+skills:
+  - name: review-code
+    description: "コードレビューを実行"
+    template: review
+
+  - name: implement
+    description: "タスクファイルに従って実装"
+    template: implement
+
+permissions: []
+
+tasks:
+  - name: example
+    content: |
+      # タスク: [タスク名]
+
+      ## 概要
+      [タスクの説明]
+
+      ## 要件
+      - 要件1
+      - 要件2
+
+      ## 完了条件
+      - [ ] 動作確認済み
+      - [ ] /review-code でチェック済み

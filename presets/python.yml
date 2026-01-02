@@ -1,0 +1,62 @@
+# Python プロジェクト用プリセット
+
+project:
+  name: "Python Project"
+  description: "Pythonプロジェクト"
+
+rules:
+  coding:
+    - "型ヒント必須（PEP 585形式: list[str], dict[str, int]）"
+    - "snake_case使用（変数、関数、ファイル名）"
+    - "docstring必須（public関数）"
+    - "未使用のimportは削除"
+
+  禁止事項:
+    - "typing モジュールの使用（list, dict等を直接使う）"
+    - "Any型の濫用"
+    - "後方互換のための未使用コード保持"
+    - "print文でのデバッグ（loggerを使用）"
+
+directories:
+  - src/
+  - tests/
+  - docs/
+
+skills:
+  - name: review-code
+    description: "コードレビューを実行"
+    template: review
+
+  - name: quality-check
+    description: "品質チェック（ruff, mypy, pytest）"
+    template: quality-python
+
+  - name: implement
+    description: "タスクファイルに従って実装"
+    template: implement
+
+permissions:
+  - "Bash(python3:*)"
+  - "Bash(pytest:*)"
+  - "Bash(uv:*)"
+  - "Bash(uvx:*)"
+
+tasks:
+  - name: example
+    content: |
+      # タスク: 機能実装
+
+      ## 概要
+      [実装する機能の説明]
+
+      ## 要件
+      - 要件1
+      - 要件2
+
+      ## 参照ファイル
+      - src/...
+
+      ## 完了条件
+      - [ ] テストが通る
+      - [ ] 型検査が通る
+      - [ ] /quality-check でチェック済み

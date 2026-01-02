@@ -1,0 +1,64 @@
+# Claude Code プロジェクト設定テンプレート
+# 使い方: python setup_claude.py config.yml
+
+project:
+  name: "my-project"
+  description: "プロジェクトの説明"
+  url: ""  # サイトURLがあれば
+
+# CLAUDE.md に記載するルール
+rules:
+  coding:
+    - "型ヒント必須（PEP 585形式）"
+    - "snake_case使用"
+    - "未使用のimportは削除"
+
+  禁止事項:
+    - "後方互換のための未使用コード保持"
+    - "未使用変数・関数の残存"
+    - "「実装完了」等の進捗宣言をファイルに残す"
+
+# ディレクトリ構造
+directories:
+  - src/
+  - tests/
+  - docs/
+  - tasks/
+
+# スキル定義
+skills:
+  - name: review-code
+    description: "コードレビューを実行"
+    template: review  # templates/skills/review.md を使用
+
+  - name: quality-check
+    description: "品質チェック（Lint・型検査・テスト）"
+    template: quality
+
+  - name: implement
+    description: "タスクを実装"
+    template: implement
+
+# 許可するツール（settings.local.json）
+permissions:
+  - "Bash(python3:*)"
+  - "Bash(pytest:*)"
+  - "Bash(make:*)"
+  - "WebSearch"
+
+# タスクテンプレート
+tasks:
+  - name: example-task
+    content: |
+      # タスク: 機能実装
+
+      ## 概要
+      [タスクの説明]
+
+      ## 要件
+      - 要件1
+      - 要件2
+
+      ## 完了条件
+      - [ ] テストが通る
+      - [ ] /review-code でチェック済み
